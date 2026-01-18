@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz – MoodMaze</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function validateQuiz() {
+      var unanswered = 0;
+      for (var i = 1; i <= 20; i++) {
+        var name = "q" + i;
+        var elements = document.getElementsByName(name);
+        if (elements.length === 0) continue;
+
+        var answered = false;
+        for (var j = 0; j < elements.length; j++) {
+          if ((elements[j].type === "radio" || elements[j].type === "checkbox") && elements[j].checked) {
+            answered = true; break;
+          }
+          if (elements[j].tagName === "SELECT" && elements[j].value !== "") answered = true;
+          if (elements[j].type === "range" || elements[j].type === "text") answered = true;
+        }
+        if (!answered) unanswered++;
+      }
+      if (unanswered > 0) {
+        alert("Please answer all questions (" + unanswered + " unanswered).");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</head>
+<body class="quiz">
+  <h2>MoodMaze Quiz – Know Yourself</h2>
+  <form action="result.php" method="post" onsubmit="return validateQuiz()">
+    
+    <p><b>1. How do you usually feel when starting the day?</b><br>
+      <input type="radio" name="q1" value="3"> Energized<br>
+      <input type="radio" name="q1" value="2"> Neutral<br>
+      <input type="radio" name="q1" value="1"> Tired<br>
+      <input type="radio" name="q1" value="0"> Anxious<br>
+    </p>
+
+    <p><b>2. You visit a city for the first time alone. What will you do first?</b><br>
+      <input type="radio" name="q2" value="3"> Start exploring<br>
+      <input type="radio" name="q2" value="2"> Stay indoors and plan<br>
+      <input type="radio" name="q2" value="1"> Call someone for help<br>
+      <input type="radio" name="q2" value="0"> Panic<br>
+    </p>
+
+    <p><b>3. How are you feeling currently?</b><br>
+      <select name="q3">
+        <option value="">-- Select --</option>
+        <option value="3">Calm and composed</option>
+        <option value="2">Confident and fresh</option>
+        <option value="1">Emotional</option>
+        <option value="0">Unpredictable</option>
+      </select>
+    </p>
+
+    <p><b>4. How do you like to relax?</b><br>
+      <input type="checkbox" name="q4[]" value="1"> Reading<br>
+      <input type="checkbox" name="q4[]" value="1"> Listening to music<br>
+      <input type="checkbox" name="q4[]" value="1"> Sleeping<br>
+      <input type="checkbox" name="q4[]" value="1"> Talking to someone<br>
+    </p>
+
+    <p><b>5. Current stress level</b><br>
+      <input type="range" name="q5" min="0" max="10" value="5">
+    </p>
+
+    <p><b>6. In group activities, you feel..</b><br>
+      <input type="radio" name="q6" value="3"> Excited<br>
+      <input type="radio" name="q6" value="2"> Nervous<br>
+      <input type="radio" name="q6" value="1"> Left out<br>
+    </p>
+
+    <p><b>7. Choose the word you feel most connected with</b><br>
+      <select name="q7">
+        <option value="">-- Select --</option>
+        <option value="3">Focused</option>
+        <option value="2">Funny</option>
+        <option value="1">Quiet</option>
+        <option value="0">Creative</option>
+      </select>
+    </p>
+
+    <p><b>8. Favorite time of the day?</b><br>
+      <input type="radio" name="q8" value="3"> Morning<br>
+      <input type="radio" name="q8" value="2"> Afternoon<br>
+      <input type="radio" name="q8" value="1"> Evening<br>
+      <input type="radio" name="q8" value="0"> Night<br>
+    </p>
+
+    <p><b>9. You face failure in something you worked hard for. How do you handle it?</b><br>
+      <input type="radio" name="q9" value="3"> Start again immediately<br>
+      <input type="radio" name="q9" value="2"> Talk to someone<br>
+      <input type="radio" name="q9" value="1"> Feel disappointed<br>
+      <input type="radio" name="q9" value="0"> Blame yourself<br>
+    </p>
+
+    <p><b>10. How do you express happiness?</b><br>
+      <input type="radio" name="q10" value="3"> Share with others<br>
+      <input type="radio" name="q10" value="2"> Keep it to yourself<br>
+      <input type="radio" name="q10" value="1"> Express loudly<br>
+      <input type="radio" name="q10" value="0"> Celebrate silently<br>
+    </p>
+
+    <p><b>11. What do you do when upset?</b><br>
+      <input type="radio" name="q11" value="3"> Music<br>
+      <input type="radio" name="q11" value="2"> Food<br>
+      <input type="radio" name="q11" value="1"> Friends<br>
+      <input type="radio" name="q11" value="0"> Alone time<br>
+    </p>
+
+    <p><b>12. What do you do during conflicts?</b><br>
+      <input type="radio" name="q12" value="3"> Face it directly<br>
+      <input type="radio" name="q12" value="2"> Avoid it<br>
+      <input type="radio" name="q12" value="1"> Try to solve peacefully<br>
+      <input type="radio" name="q12" value="0"> Ignore<br>
+    </p>
+
+    <p><b>13. How do you feel when others praise you?</b><br>
+      <input type="radio" name="q13" value="3"> Proud<br>
+      <input type="radio" name="q13" value="2"> Embarrassed<br>
+      <input type="radio" name="q13" value="1"> Grateful<br>
+      <input type="radio" name="q13" value="0"> Shy<br>
+    </p>
+
+    <p><b>14. When you are running late but stuck in traffic. How do you feel?</b><br>
+      <input type="radio" name="q14" value="3"> Angry and frustrated<br>
+      <input type="radio" name="q14" value="2"> Calm but helpless<br>
+      <input type="radio" name="q14" value="1"> Restless and anxious<br>
+      <input type="radio" name="q14" value="0"> Don’t care, just listen music<br>
+    </p>
+
+    <p><b>15. You just lost a competition. You will….</b><br>
+      <input type="radio" name="q15" value="3"> Congratulate the winner<br>
+      <input type="radio" name="q15" value="2"> Feel sad<br>
+      <input type="radio" name="q15" value="1"> Question yourself<br>
+      <input type="radio" name="q15" value="0"> Learn from it<br>
+    </p>
+
+    <p><b>16. Your favourite activity</b><br>
+      <input type="checkbox" name="q16[]" value="1"> Listening to music<br>
+      <input type="checkbox" name="q16[]" value="1"> Playing games<br>
+      <input type="checkbox" name="q16[]" value="1"> Writing<br>
+      <input type="checkbox" name="q16[]" value="1"> Dancing<br>
+    </p>
+
+    <p><b>17. How peaceful do you feel right now?</b><br>
+      <input type="range" name="q17" min="0" max="10" value="5">
+    </p>
+
+    <p><b>18. What values more to you?</b><br>
+      <input type="radio" name="q18" value="3"> Happiness<br>
+      <input type="radio" name="q18" value="2"> Success<br>
+      <input type="radio" name="q18" value="1"> Relationships<br>
+      <input type="radio" name="q18" value="0"> Stability<br>
+    </p>
+
+    <p><b>19. You get a day off, what will you do?</b><br>
+      <input type="radio" name="q19" value="3"> Sleep<br>
+      <input type="radio" name="q19" value="2"> Go out and explore<br>
+      <input type="radio" name="q19" value="1"> Complete pending tasks<br>
+      <input type="radio" name="q19" value="0"> Spend time with family<br>
+    </p>
+
+    <p><b>20. When you feel emotionally stressful, You...</b><br>
+      <input type="radio" name="q20" value="3"> Talk to someone I trust<br>
+      <input type="radio" name="q20" value="2"> Keep it to myself<br>
+      <input type="radio" name="q20" value="1"> Distract myself with hobbies<br>
+      <input type="radio" name="q20" value="0"> Cry privately<br>
+    </p>
+
+    <p><input type="submit" value="See My Mood" class="btn"></p>
+  </form>
+</body>
+</html>

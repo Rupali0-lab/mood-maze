@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback – MoodMaze</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="contact">
+  <h2>We would Love Your Feedback!</h2>
+  <form>
+    <textarea placeholder="Write your feedback here..." rows="5" required></textarea><br>
+    <input type="text" placeholder="Your Name (optional)"><br>
+    <button type="submit">Submit Feedback</button>
+  </form>
+  <p>Thank you for your time :) </p>
+  <script>
+    // Redirect back to homepage after submit
+    document.querySelector("form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Feedback submitted. Thanks!");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

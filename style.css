@@ -1,0 +1,57 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #000;
+}
+body.home {
+  background-image: url("https://th.bing.com/th/id/OIP._bSlXgd5977K8CJS89z6QQHaDd?w=1000&h=1000&rs=1&pid=ImgDetMain");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+body.login {
+  background-image: url("https://coincent.ai/images/login.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  text-align: center;
+}
+body.quiz { background-color: #e0f7fa; }
+body.result {
+  background-image: url("https://tse2.mm.bing.net/th/id/OIP.5oYJz4ApCe9QKgznVX0FCQHaFj?rs=1&pid=ImgDetMain&o=7&rm=3");
+  background-size: cover;
+}
+body.contact {
+  background-image: url("https://tse4.mm.bing.net/th/id/OIP.akU4O6l04P0SmiWuXPI8MwHaFj?rs=1&pid=ImgDetMain&o=7&rm=3");
+  background-size: cover;
+}
+body.scoring { background-color: #87cefa; text-align: center; }
+
+nav a {
+  background-color: #7e57c2;
+  color: white;
+  padding: 5px 10px;
+  margin: 2px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+form {
+  background-color: rgba(255,255,255,0.85);
+  width: 80%;
+  max-width: 500px;
+  margin: auto;
+  padding: 15px;
+  border-radius: 10px;
+}
+input, textarea, select {
+  margin: 6px;
+  padding: 8px;
+  width: 90%;
+}
+.btn {
+  background-color: #7e57c2;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.btn:hover { background-color: #5e35b1; }

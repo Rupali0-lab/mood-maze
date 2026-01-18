@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Know Yourself – MoodMaze</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      $("h1").hide().fadeIn(1500);
+      $("nav a").hover(
+        function() { $(this).css("background-color", "#5e35b1"); },
+        function() { $(this).css("background-color", "#7e57c2"); }
+      );
+    });
+    function confirmStart() {
+      return confirm("Do you want to begin your MoodMaze journey?");
+    }
+  </script>
+</head>
+<body class="home">
+  <h1>Welcome to <mark>MoodMaze</mark></h1>
+  <nav>
+    <a href="index.html">Homepage</a>
+    <a href="login.html">Login</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <p>
+    <b>MoodMaze</b> is a fun quiz game with 
+    <abbr title="Multiple Choice Questions">MCQs</abbr> that helps you discover your current <i>mood</i> 
+    by answering <mark>20 questions!</mark>
+  </p>
+  <p><small>Get ready to explore your mood in a colourful way :)</small></p>
+  <a class="btn" href="login.html" onclick="return confirmStart()">Play Now</a>
+</body>
+</html>
